@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rose Day Surprise</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', Trebuchet MS, sans-serif;
+        background: linear-gradient(135deg, #ffe6e6 0%, #fff5cc 50%, #ffe6cc 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+        position: relative;
+      }
+      /* Falling Roses Rain Effect */
+      .falling-rose {
+        position: fixed;
+        font-size: 2rem;
+        animation: fall var(--duration) linear infinite;
+        pointer-events: none;
+        opacity: 0.7;
+        z-index: 1;
+      }
+      .falling-heart {
+        position: fixed;
+        font-size: 1.5rem;
+        animation: fall var(--duration) linear infinite;
+        pointer-events: none;
+        opacity: 0.5;
+        z-index: 1;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      @keyframes pulse {
+        0%, 100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      @keyframes glow {
+        0%, 100% {
+          box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 25px rgba(255, 107, 107, 0.6);
+        }
+      }
+      @keyframes bounce {
+        0%, 100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 50px 40px;
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.2), 0 0 30px rgba(255, 107, 107, 0.2);
+        max-width: 600px;
+        width: 90%;
+        animation: fadeIn 1s ease, pulse 3s ease-in-out infinite;
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 107, 107, 0.1);
+        position: relative;
+        z-index: 100;
+      }
+      .card::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, #ff6b6b, #ffd43b, #ff6b6b);
+        border-radius: 30px;
+        z-index: -1;
+        opacity: 0;
+        animation: glow 3s ease-in-out infinite;
+      }
+      h1 {
+        color: #d6336c;
+        font-size: clamp(24px, 5vw, 40px);
+        margin-top: 0;
+        font-weight: 700;
+        animation: fadeIn 1.5s ease;
+        letter-spacing: 0.5px;
+      }
+      .subtitle {
+        color: #ff8aa2;
+        font-size: clamp(12px, 3vw, 16px);
+        margin-bottom: 25px;
+        animation: fadeIn 2s ease;
+        font-style: italic;
+      }
+      .buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+      button {
+        padding: 15px 30px;
+        border: none;
+        border-radius: 50px;
+        font-size: clamp(14px, 3vw, 16px);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255,255,255,0.3);
+        transition: left 0.3s ease;
+        z-index: -1;
+      }
+      button:hover::before {
+        left: 100%;
+      }
+      button:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        animation: bounce 0.6s ease infinite;
+      }
+      button:active { transform: translateY(0) scale(0.98); }
+      .roseBtn { background: linear-gradient(135deg, #ff6b6b, #ff5252); color: white; box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3); }
+      .roseBtn:hover { box-shadow: 0 15px 40px rgba(255, 107, 107, 0.5); }
+      .sunflowerBtn { background: linear-gradient(135deg, #ffd43b, #ffb700); color: #4a3200; box-shadow: 0 8px 20px rgba(255, 180, 0, 0.3); font-weight: 700; }
+      .sunflowerBtn:hover { box-shadow: 0 15px 40px rgba(255, 180, 0, 0.5); }
+      .fullscreen-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; animation: fadeIn 1s ease; z-index: 1000; }
+      .fullscreen-bg { position: absolute; width: 100%; height: 100%; background-size: cover; background-position: center; background-repeat: no-repeat; }
+      .fullscreen-content { position: absolute; top: 0; left: 0; z-index: 10; }
+      .backBtn { margin: 15px; padding: 12px 20px; background: white; color: black; font-weight: bold; position: absolute; z-index: 11; top: 0; left: 0; border: none; border-radius: 30px; cursor: pointer; font-size: clamp(12px, 3vw, 16px); transition: transform 0.2s, box-shadow 0.2s; }
+      .backBtn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+      @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+      @media (max-width: 768px) { .card { padding: 30px 20px; } .buttons { gap: 15px; } button { padding: 12px 20px; } h1 { font-size: 28px; } }
+      #youtubePlayer { position: fixed; top: -9999px; left: -9999px; width: 1px; height: 1px; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div class="card" id="app">
+      <h1>Happy Rose Day Babe</h1>
+      <p class="subtitle">Let's see Konta age choose koro...</p>
+      <div class="buttons">
+        <button class="roseBtn" onclick="showRose()">🌹 Happy Rose Day</button>
+        <button class="sunflowerBtn" onclick="showSunflower()">My Rose Day For You Every Day</button>
+      </div>
+    </div>
+    <div id="youtubePlayer"></div>
+    <audio id="bgMusic" loop style="display:none;"><source src="" type="audio/mpeg"></audio>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+      let roseRainActive = true;
+      let player;
+
+      // YouTube Player API function
+      function onYouTubeIframeAPIReady() {
+        player = new YT.Player('youtubePlayer', {
+          height: '1',
+          width: '1',
+          videoId: 'DAYszemgPxc',
+          events: { 'onReady': onPlayerReady, 'onStateChange': onPlayerStateChange },
+          playerVars: { 'autoplay': 0, 'controls': 0, 'loop': 1 }
+        });
+      }
+      function onPlayerReady(event) { console.log('YouTube player ready'); }
+      function onPlayerStateChange(event) { if (event.data == YT.PlayerState.ENDED) { player.playVideo(); } }
+
+      // Play music
+      function playMusic() {
+        if (player && player.playVideo) {
+          player.playVideo();
+          console.log('Music playing');
+        }
+      }
+
+      // Create falling roses/hearts effect
+      function createFallingRose() {
+        if (!roseRainActive) return;
+        const rose = document.createElement('div');
+        rose.classList.add(Math.random() > 0.5 ? 'falling-rose' : 'falling-heart');
+        rose.textContent = Math.random() > 0.5 ? '🌹' : '❤️';
+        rose.style.left = Math.random() * 100 + 'vw';
+        rose.style.setProperty('--duration', (Math.random() * 3 + 4) + 's');
+        document.body.appendChild(rose);
+        setTimeout(() => rose.remove(), 8000);
+      }
+
+      // Start rose rain
+      function startRoseRain() {
+        setInterval(() => { if (roseRainActive) { createFallingRose(); } }, 300);
+      }
+
+      function showRose() {
+        document.body.innerHTML = `
+          <div class="fullscreen-container">
+            <div class="fullscreen-bg" style="background-image:url('photos/rose.jpg')"></div>
+            <div class="fullscreen-content">
+              <button class="backBtn" onclick="location.reload()">← Back</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function showSunflower() {
+        document.body.innerHTML = `
+          <div class="fullscreen-container">
+            <div class="fullscreen-bg" style="background-image:url('photos/sunflower.jpg')"></div>
+            <div class="fullscreen-content">
+              <button class="backBtn" onclick="location.reload()">← Back</button>
+            </div>
+          </div>
+        `;
+        // Play music when sunflower is shown
+        setTimeout(() => { playMusic(); }, 500);
+      }
+
+      // Initialize
+      startRoseRain();
+    </script>
+  </body>
+</html>
